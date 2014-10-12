@@ -11,3 +11,5 @@ LoggedInAccount account = reddit.login("MY-USERNAME", "MY-PASSWORD");
 ```
 
 >Note: If you have [enabled site-wide HTTPS](https://www.reddit.com/prefs/security), then `RedditClient` will send HTTPS requests by default. To change this, use `reddit.setHttpsDefault(boolean)`.
+
+See [`RedditClient`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/RedditClient.html) and [`LoggedInAccount`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/LoggedInAccount.html) for more cool things you can do now.
