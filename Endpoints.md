@@ -1,0 +1,4 @@
+The [`:endpoints`](https://github.com/thatJavaNerd/JRAW/tree/master/endpoints) subproject is responsible for generating both [`Endpoints.java`](https://github.com/thatJavaNerd/JRAW/blob/master/build/generated-src/net/dean/jraw/Endpoints.java) and [`ENDPOINTS.md`](https://github.com/thatJavaNerd/JRAW/blob/master/ENDPOINTS.md).
+
+##Updating Endpoints
+Running `./gradlew endpoints:update` will run the [`EndpointAnalyzer`](https://github.com/thatJavaNerd/JRAW/blob/master/endpoints/src/main/java/net/dean/jraw/endpoints/EndpointAnalyzer.java) class, which will in turn generate the Java and Markdown endpoints files.
