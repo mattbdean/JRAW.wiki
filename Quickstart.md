@@ -25,7 +25,7 @@ while (frontPage.hasNext()) {
     }
 }
 ```
->See [here](https://github.com/thatJavaNerd/JRAW/wiki/Iteration) for more information on Paginators.
+>See [here](https://github.com/thatJavaNerd/JRAW/wiki/Paginators) for more information on Paginators.
 
 **Post a link**
 ```java
