@@ -3,7 +3,7 @@
 
 An overview of the models looks like this:
 
-![UML](https://i.imgur.com/151gWff.png)
+![UML](https://raw.githubusercontent.com/thatJavaNerd/JRAW/master/uml/UML.png)
 
 ##Data Retrieval
 
