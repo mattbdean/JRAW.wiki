@@ -12,7 +12,7 @@ frontPage.setSorting(Sorting.TOP);         // Default is HOT (Paginator.DEFAULT_
 // This Paginator is now set up to retrieve the highest-scoring links submitted within the past
 // month, 50 at a time
 
-// Since Paginator implements Iterator, you can use it just how you would expect to, using next() and hsNext()
+// Since Paginator implements Iterator, you can use it just how you would expect to, using next() and hasNext()
 Listing<Submission> submissions = frontPage.next();
 for (Submission s : submissions) {
     // Print some basic stats about the posts
@@ -38,10 +38,12 @@ Class                         | Use           | Example Data
 `AllSubredditsPaginator`      | View the newest or most popular subreddits | [Here](https://www.reddit.com/subreddits/new)
 `CompoundSubredditPaginator`  | View submissions from multiple subreddits | [Here](https://www.reddit.com/r/php+badcode)
 `InboxPaginator`              | Read a user's inbox | [Here](https://www.reddit.com/message/inbox/)
+`LiveThreadPaginator`         | View a live thread's updates (see [here](https://www.reddit.com/live) for more). | [Here](https://www.reddit.com/live/tsjvddf7pftf)
 `MultiHubPaginator`           | Designed specifically to iterate /r/multihub and parse the owners and names of multireddits found there | [Here](https://www.reddit.com/r/multihub)
 `MultiRedditPaginator`        | Like `SubredditPaginator`, but instead iterates over a multireddit | [Here](https://www.reddit.com/user/music99/m/improvement)
 `SearchPaginator`             | Allows access to Reddit's search functionality | [Here](https://www.reddit.com/search)
 `SubredditPaginator`          | Iterates over the submissions posted in a subreddit | [Here](https://www.reddit.com/r/programming)
 `SpecificPaginator`           | Allows you to iterate over a given set of submission IDs, if for some reason you would like to do that. | [Here](https://www.reddit.com/by_id/t3_92dd8,t3_290287,t3_28zy98,t3_28zh9i)
 `UserContributionPaginator`   | Iterates over a user's submissions, comments, gilded comments/submissions, etc. | [Here](https://www.reddit.com/user/spladug/gilded/)
+`UserRecordPaginator`        | View listings of users relevant to a specific subreddit (banned, moderators, approved contributors, etc.) | [Here](https://www.reddit.com/r/funny/about/moderators.json)
 `UserSubredditsPaginator`     | View the subreddits a user is an approved contributor of, moderates, or is subscribed to | [Here](https://www.reddit.com/subreddits/mine/subscriber)
