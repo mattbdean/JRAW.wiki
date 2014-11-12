@@ -7,7 +7,7 @@ RedditClient reddit = new RedditClient("MY-USER-AGENT");
 Basic site features such as voting and commenting are provided by [`AccountManager`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/managers/AccountManager.html)
 
 ```java
-LoggedInAccount account = reddit.login(Credentials.standard("MY-USERNAME", "MY-PASSWORD"));
+LoggedInAccount account = reddit.login(Credentials.standard("Unidan", "jackdaw12"));
 AccountManager manager = new AccountManager(reddit);
 
 manager.submitContent(...)
