@@ -1,6 +1,6 @@
-Iteration through any sort of data returned by the Reddit API is done through the [`Paginator`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/pagination/Paginator.html) class. `Paginator` is used to iterate a `listing`, a data type defined by the Reddit API (*see [here](https://github.com/reddit/reddit/wiki/JSON#listing) for more*). Its respective class can be found [here](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/Listing.html).
+Iteration through any sort of data returned by the Reddit API is done through the [`Paginator`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/paginators/Paginator.html) class. `Paginator` is used to iterate a `listing`, a data type defined by the Reddit API (*see [here](https://github.com/reddit/reddit/wiki/JSON#listing) for more*). Its respective class can be found [here](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/Listing.html).
 
-Perhaps the most simplistic way to demonstrate a `Paginator` is by using [`SubredditPaginator`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/pagination/SubredditPaginator.html). You can use this class to iterate the submissions on the front page or a subreddit.
+Perhaps the most simplistic way to demonstrate a `Paginator` is by using [`SubredditPaginator`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/paginators/SubredditPaginator.html). You can use this class to iterate the submissions on the front page or a subreddit.
 
 ```java
 RedditClient reddit = new RedditClient("MY-USER-AGENT");
@@ -31,7 +31,7 @@ The output for this example might look something like this:
 
 ***
 
-Several `Paginator` subclasses (found in the [`net.dean.jraw.pagination`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/pagination/package-summary.html) package) are provided for you for data that is commonly accessed when writing bots and other applications.
+Several `Paginator` subclasses (found in the [`net.dean.jraw.paginators`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/paginators/package-summary.html) package) are provided for you for data that is commonly accessed when writing bots and other applications.
 
 Class                         | Use           | Example Data
 ----------------------------- | ------------- | :----------:
