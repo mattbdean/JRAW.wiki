@@ -1,5 +1,3 @@
->Note: These features will become available upon release of v0.6.0
-
 If the app type is script, one can simply do the following: 
 
 ```java
