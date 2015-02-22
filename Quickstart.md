@@ -1,52 +1,40 @@
-To do anything of value with JRAW, you will have to obtain an instance of the [`RedditClient`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/RedditClient.html) class:
+First and foremost, versions 0.7.0.1 and up *only* supports OAuth2-based authentication. To get yourself setup with an OAuth2 app, see [here](https://github.com/reddit/reddit/wiki/OAuth2#getting-started).
+
+###Choosing a User-Agent
+The first step in using the Reddit API effectively is making sure you're sending a descriptive User-Agent header. This allows Reddit to block buggy versions of your app while not affecting others. An effective User-Agent consists of four parts: The target platform, a unique ID (usually your package), a version, and your Reddit username. Let's say I was creating a script to run on a desktop. My platform would be `desktop`, my unique ID (package) would be `net.dean.awesomebot`, my version would be `0.1`, and my reddit username would be `thatJavaNerd`.
 
 ```java
-RedditClient reddit = new RedditClient("MY-USER-AGENT");
+UserAgent myUserAgent = UserAgent.of("desktop", "net.dean.awesomebot", "0.1", "thatJavaNerd");
 ```
 
-Basic site features such as voting and commenting are provided by [`AccountManager`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/managers/AccountManager.html)
+###Authentication
+
+Now we have the minimum amount of data required to create a [`RedditClient`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/RedditClient.html), the most significant class in the library.
 
 ```java
-LoggedInAccount account = reddit.login(Credentials.standard("Unidan", "jackdaw12"));
-AccountManager manager = new AccountManager(reddit);
-
-manager.submitContent(...)
-manager.reply(...)
-manager.vote(...)
+RedditClient redditClient = new RedditClient(myUserAgent);
 ```
 
->Note: If you have [enabled site-wide HTTPS](https://www.reddit.com/prefs/security), then `RedditClient` will send HTTPS requests by default. To change this, use `reddit.setHttpsDefault(boolean)`.
+Since JRAW works only when using OAuth2, we have to authenticate the `RedditClient`, lest it be rendered useless. Fortunately, `RedditClient` comes with a helper class: [`OAuthHelper`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/oauth/OAuthHelper.html). This guide will assume you picked a script app, since those are the easiest to authenticate. If you need to use a web or installed app, see the [OAuth2 page](https://github.com/thatJavaNerd/JRAW/wiki/OAuth2).
 
-##Examples
-**Iterate through the front page**
+The first thing we need to do is get our credentials in order. JRAW comes with a [`Credentials`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/oauth/Credentials.html) class to help us organize everything.
 
 ```java
-SubredditPaginator frontPage = new SubredditPaginator(reddit); // Second parameter could be a subreddit
-while (frontPage.hasNext()) {
-    Listing<Submission> submissions = frontPage.next();
-
-    for (Submission submission : submissions) {
-        System.out.println(submission.getTitle());
-    }
-}
+Credentials credentials = Credentials.script("<username>", "<password>", "<clientId>", "<clientSecret>");
 ```
->See [here](https://github.com/thatJavaNerd/JRAW/wiki/Paginators) for more information on Paginators.
 
-**Post a link**
+To use this data, we need to use the `RedditClient`'s `OAuthHelper`. Since the `Credentials` we created was for a script, we can make use of `OAuthHelper`'s [`easyAuth(Credentials)`](https://thatjavanerd.github.io/JRAW/docs/latestnet/dean/jraw/http/oauth/OAuthHelper.html#easyAuth(net.dean.jraw.http.oauth.Credentials)) method.
+
 ```java
-// Link
-URL url = // ...
-manager.submitContent(new AccountManager.SubmissionBuilder(url, SUBREDDIT, TITLE));
-
-// Self-post
-String content = // ...
-manager.submitContent(new AccountManager.SubmissionBuilder(content, SUBREDDIT, TITLE));
-
-// Do stuff with a submission
-Submission submission = reddit.getSubmission("28d6vv"); // http://redd.it/28d6vv
-manager.vote(submission, VoteDirection.UPVOTE);
-manager.setSaved(submission, true);
-manager.setHidden(submission, true);
+OAuthData authData = redditClient.getOAuthHelper().easyAuth(credentials));
 ```
 
-The best way to learn how to use a library is by looking at its [unit tests](https://github.com/thatJavaNerd/JRAW/tree/master/src/test/java/net/dean/jraw/test). These tests cover most every part of the library.
+Finally, we can notify the `RedditClient` that we have been authorized.
+
+```java
+redditClient.authenticate(authData);
+```
+
+Now we are fully authorized and are able to make requests to the API successfully! To test it out, try `redditClient.me()`.
+
+Note that you will need to renew your access token after one hour. To do this, see the [OAuth2 page](https://github.com/thatJavaNerd/JRAW/wiki/OAuth2).
