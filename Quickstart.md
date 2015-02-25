@@ -23,7 +23,7 @@ The first thing we need to do is get our credentials in order. JRAW comes with a
 Credentials credentials = Credentials.script("<username>", "<password>", "<clientId>", "<clientSecret>");
 ```
 
-To use this data, we need to use the `RedditClient`'s `OAuthHelper`. Since the `Credentials` we created was for a script, we can make use of `OAuthHelper`'s [`easyAuth(Credentials)`](https://thatjavanerd.github.io/JRAW/docs/latestnet/dean/jraw/http/oauth/OAuthHelper.html#easyAuth(net.dean.jraw.http.oauth.Credentials)) method.
+To use this data, we need to use the `RedditClient`'s `OAuthHelper`. Since the `Credentials` we created was for a script, we can make use of `OAuthHelper`'s [`easyAuth(Credentials)`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/oauth/OAuthHelper.html#easyAuth(net.dean.jraw.http.oauth.Credentials)) method.
 
 ```java
 OAuthData authData = redditClient.getOAuthHelper().easyAuth(credentials));
