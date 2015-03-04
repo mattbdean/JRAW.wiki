@@ -10,7 +10,7 @@ There are five types of authentication available under Reddit's OAuth implementa
 
 ###Script and Application-Only
 
-These types are the easiest to authenticate. Invoking [`OAuthHelper.easyAuth(Credentials)`](https://thatjavanerd.github.io/JRAW/docs/0.7.0.1/net/dean/jraw/http/oauth/OAuthHelper.html#easyAuth(net.dean.jraw.http.oauth.Credentials)) will result in a `OAuthData` instance, given the credentials are valid. An example:
+These types are the easiest to authenticate. Invoking [`OAuthHelper.easyAuth(Credentials)`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/oauth/OAuthHelper.html#easyAuth(net.dean.jraw.http.oauth.Credentials)) will result in a `OAuthData` instance, given the credentials are valid. An example:
 
 ```java
 RedditClient redditClient = new RedditClient(...);
