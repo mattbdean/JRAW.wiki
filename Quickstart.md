@@ -1,5 +1,33 @@
 First and foremost, versions 0.7.0.1 and up *only* supports OAuth2-based authentication. To get yourself setup with an OAuth2 app, see [here](https://github.com/reddit/reddit/wiki/OAuth2#getting-started).
 
+###Adding the Dependency
+
+JRAW is hosted on Bintray's [jCenter](http://jcenter.bintray.com/net/dean/jraw/JRAW/).
+
+**Gradle**:
+```groovy
+repositories {
+    jcenter()
+}
+
+dependencies {
+    compile "net.dean.jraw:JRAW:$jrawVersion"
+}
+```
+
+**Maven**:
+
+Add jCenter (`https://jcenter.bintray.com`) to your repositories and then add the dependency:
+
+```xml
+<dependency>
+    <groupId>net.dean.jraw</groupId>
+    <artifactId>JRAW</artifactId>
+    <version>${jraw.version}</version>
+</dependency>
+```
+
+
 ###Choosing a User-Agent
 The first step in using the Reddit API effectively is making sure you're sending a descriptive User-Agent header. This allows Reddit to block buggy versions of your app while not affecting others. An effective User-Agent consists of four parts: The target platform, a unique ID (usually your package), a version, and your Reddit username. Let's say I was creating a script to run on a desktop. My platform would be `desktop`, my unique ID (package) would be `net.dean.awesomebot`, my version would be `0.1`, and my reddit username would be `thatJavaNerd`.
 
