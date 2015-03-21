@@ -4,7 +4,7 @@ One of the features `RedditClient` inherits from `RestClient` is its [`HttpLogge
 
 ###Configuring HttpLogger
 
-The `HttpLogger` class is responsible for logging HTTP network activity. The parts of the request and response are broken into parts called components. A component could be something like the request body or the response headers (a full list is available [here](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/HttpLogger.Component.html)). By default, all of these components are enabled (except for [`RESPONSE_BODY_ALWAYS_FULL`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/HttpLogger.Component.html#RESPONSE_BODY_ALWAYS_FULL). To enable or disable a Component, you can use [`enable(Component)`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/HttpLogger.html#enable(net.dean.jraw.http.HttpLogger.Component)) or [`disable(Component)`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/HttpLogger.html#disable(net.dean.jraw.http.HttpLogger.Component)) respectively.
+The `HttpLogger` class is responsible for logging HTTP network activity. The parts of the request and response are broken into Components. A Component could be something like the request body or the response headers (a full list is available [here](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/HttpLogger.Component.html)). By default, all Components are enabled except for [`RESPONSE_BODY_ALWAYS_FULL`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/HttpLogger.Component.html#RESPONSE_BODY_ALWAYS_FULL). To enable or disable a Component, you can use [`enable(Component)`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/HttpLogger.html#enable(net.dean.jraw.http.HttpLogger.Component)) or [`disable(Component)`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/HttpLogger.html#disable(net.dean.jraw.http.HttpLogger.Component)) respectively.
 
 By default, a request and response could look like this:
 
@@ -13,7 +13,7 @@ GET https://www.reddit.com/api/v1/path
      form-data: {foo=bar,
                  baz=<sensitive>}
      headers: {User-Agent: TestClient by /u/thatJavaNerd}
-     basic-auth: {someSensitiveArg=<sensitive>,
+     basic-auth: {password=<sensitive>,
                   username=SoUQNT49ZfuK3w}
 HTTP/1.1 200 OK
      headers: {cache-control: no-cache,
@@ -25,7 +25,7 @@ HTTP/1.1 200 OK
      response-body: {"some_json_key": "some_value"}
 ```
 
-If we were to disable the response headers using `disable(Component.RESPONSE_HEADERS))`), then the log would instead show this:
+If we were to disable the response headers using `disable(Component.RESPONSE_HEADERS))`, then the log would instead show this:
 
 ```
 GET https://www.reddit.com/api/v1/path
