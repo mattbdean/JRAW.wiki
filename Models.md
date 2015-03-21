@@ -1,9 +1,10 @@
 ##Hierarchy
-[`JsonModel`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/JsonModel.html) is the superclass for all models in JRAW, including [`Thing`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/Thing.html). All "core" models (ones defined by the [Reddit wiki on GitHub](https://github.com/reddit/reddit/wiki/JSON)) extend `Thing` except for `Listing`, which extends `Thing`'s superclass, `RedditObject`
+[`JsonModel`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/JsonModel.html) is the superclass for all models in JRAW, including [`Thing`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/Thing.html). Most models will extend either `Thing` or its superclass, [`RedditObject`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/RedditObject.html).
 
-An overview of the models looks like this:
-
-![UML](https://raw.githubusercontent.com/thatJavaNerd/JRAW/master/uml/UML.png)
+<table class="image">
+<caption align="bottom"><em>Last updated for v0.6.0</em></caption>
+<tr><td><img src="https://raw.githubusercontent.com/thatJavaNerd/JRAW/master/uml/UML.png" alt="UML diagram for the models in v0.6.0"/></td></tr>
+</table>
 
 ##Data Retrieval
 
