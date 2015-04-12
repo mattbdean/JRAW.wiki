@@ -52,7 +52,7 @@ Credentials credentials = Credentials.script("<username>", "<password>", "<clien
 To use this data, we need to use the `RedditClient`'s `OAuthHelper`. Since the `Credentials` we created was for a script, we can make use of `OAuthHelper`'s [`easyAuth(Credentials)`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/oauth/OAuthHelper.html#easyAuth(net.dean.jraw.http.oauth.Credentials)) method.
 
 ```java
-OAuthData authData = redditClient.getOAuthHelper().easyAuth(credentials));
+OAuthData authData = redditClient.getOAuthHelper().easyAuth(credentials);
 ```
 
 Finally, we can notify the `RedditClient` that we have been authorized.
