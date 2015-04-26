@@ -1,4 +1,11 @@
-###Adding the Dependency
+### What is Maven
+
+Before working with JRAW, you need to get familiar with using Apache Maven for your Java project. Installation guides are here:
+
+* [Installing Maven for Eclipse](http://stackoverflow.com/questions/8620127/maven-in-eclipse-step-by-step-installation/13640110#13640110)
+* [Maven Command Line](http://maven.apache.org/guides/getting-started/maven-in-five-minutes.html) - First, install Maven via software repositories, such as `apt-get install maven`. Then you can use it to build via command line.
+
+### Adding the Dependency
 
 JRAW is hosted on Bintray's [jCenter](http://jcenter.bintray.com/net/dean/jraw/JRAW/).
 
@@ -15,7 +22,7 @@ dependencies {
 
 **Maven**:
 
-Add jCenter (`https://jcenter.bintray.com`) to your repositories and then add the dependency:
+Add jCenter (`https://jcenter.bintray.com`) to your repositories and then add the dependency to the `pom.xml`:
 
 ```xml
 <dependency>
