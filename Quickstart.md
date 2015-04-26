@@ -18,10 +18,13 @@ repositories {
     jcenter()
 }
 
+// using 0.7.0.2 for this example
 dependencies {
-    compile "net.dean.jraw:JRAW:$jrawVersion"
+    compile "net.dean.jraw:JRAW:0.7.0.2"
 }
 ```
+
+Make sure to replace `0.7.0.2` with the JRAW version that you need.
 
 **Maven**:
 
