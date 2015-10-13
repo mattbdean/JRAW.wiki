@@ -78,7 +78,7 @@ public class MainActivity extends Activity {
         @Override
         protected OAuthData doInBackground(String... params) {
             try {
-                return helper.onUserChallenge(params[0], REDIRECT_URL, creds);
+                return helper.onUserChallenge(params[0], creds);
             } catch (NetworkException | OAuthException e) {
                 // Handle me gracefully
             }
