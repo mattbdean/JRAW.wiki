@@ -1,9 +1,9 @@
-Iteration through any sort of data returned by the Reddit API is done through the [`Paginator`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/paginators/Paginator.html) class. `Paginator` is used to iterate a `listing`, a data type defined by the Reddit API (*see [here](https://github.com/reddit/reddit/wiki/JSON#listing) for more*). Its respective class can be found [here](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/Listing.html).
+Iteration through any sort of data returned by the Reddit API is done through the [`Paginator`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/paginators/Paginator.html) class. `Paginator` is used to iterate a `listing`, a data type defined by the Reddit API (see [here](https://github.com/reddit/reddit/wiki/JSON#listing) for more). Its respective class can be found [here](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/Listing.html).
 
 Perhaps the most simplistic way to demonstrate a `Paginator` is by using [`SubredditPaginator`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/paginators/SubredditPaginator.html). You can use this class to iterate the submissions on the front page or a subreddit.
 
 ```java
-RedditClient reddit = new RedditClient("MY-USER-AGENT");
+RedditClient reddit = new RedditClient(UserAgent.of(...)));
 SubredditPaginator frontPage = new SubredditPaginator(reddit);
 // Adjust the request parameters
 frontPage.setLimit(50);                    // Default is 25 (Paginator.DEFAULT_LIMIT)
