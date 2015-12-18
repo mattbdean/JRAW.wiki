@@ -1,6 +1,6 @@
-###Types of Authentication
+###Types of Apps
 
-There are five types of authentication available under Reddit's OAuth implementation: Script, application-only, application-only installed app, installed app, and web.
+There are five types of authentication available under reddit's OAuth implementation: Script, application-only, application-only installed app, installed app, and web.
 
 * Web app: Runs as part of a web service on a server you control. Can keep a secret.
 * Installed app: Runs on devices you don't control, such as the user's mobile phone. *Cannot* keep a secret, and therefore, does not receive one.
