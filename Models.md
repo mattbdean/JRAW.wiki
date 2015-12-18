@@ -3,7 +3,7 @@
 
 <table class="image">
 <caption align="bottom"><em>Last updated for v0.6.0</em></caption>
-<tr><td><img src="https://raw.githubusercontent.com/thatJavaNerd/JRAW/master/uml/UML.png" alt="UML diagram for the models in v0.6.0"/></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/thatJavaNerd/JRAW/master/_assets/UML.png" alt="UML diagram for the models in v0.6.0"/></td></tr>
 </table>
 
 ##Data Retrieval
