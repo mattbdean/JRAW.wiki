@@ -32,65 +32,8 @@ arguments in the query.
 errors. Once the response's integrity has been verified, a request to obtain the OAuth access code will be
 made and an instance of [`OAuthData`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/oauth/OAuthData.html) retrieved.
 
-A minimal example for Android:
-
-```java
-public class MainActivity extends Activity {
-    private static final String REDIRECT_URL = ...
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-
-        // Create our RedditClient
-        RedditClient reddit = new RedditClient(UserAgent.of(...));
-        final OAuthHelper helper = reddit.getOAuthHelper();
-        // This is Android, so our OAuth app should be an installed app.
-        final Credentials credentials = Credentials.installedApp(...);
-
-        // If this is true, then you will be able to refresh to access token
-        boolean permanent = true;
-        // OAuth2 scopes to request. See https://www.reddit.com/dev/api/oauth for a full list
-        String[] scopes = {"identity", "read"};
-
-        URL authorizationUrl = helper.getAuthorizationUrl(credentials, permanent, scopes);
-        // Load the authorization URL into the browser
-        webView.loadUrl(authorizationUrl.toExternalForm());
-        webView.setWebViewClient(new WebViewClient() {
-            @Override
-            public void onPageStarted(WebView view, String url, Bitmap favicon) {
-                if (url.contains("code=")) {
-                    // We've detected the redirect URL
-                    new UserChallengeTask(helper, credentials).execute(url);
-                }
-            }
-        });
-    }
-
-    private static final class UserChallengeTask extends AsyncTask<String, Void, OAuthData> {
-        private OAuthHelper helper;
-        private Credentials creds;
-        public UserChallengeTask(OAuthHelper helper, Credentials creds) {
-            // <assign fields to parameters>
-        }
-
-        @Override
-        protected OAuthData doInBackground(String... params) {
-            try {
-                return helper.onUserChallenge(params[0], creds);
-            } catch (NetworkException | OAuthException e) {
-                // Handle me gracefully
-            }
-        }
-
-        @Override
-        protected void onPostExecute(OAuthData oAuthData) {
-            reddit.authenticate(oAuthData);
-        }
-    }
-}
-```
+###Android
+For an Android example, see [here](https://github.com/thatJavaNerd/JRAW/wiki/Android).
 
 ###Refreshing Access Tokens
 
