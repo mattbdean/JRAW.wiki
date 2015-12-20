@@ -1,13 +1,3 @@
-### Dependency Resolution
-
-Before working with JRAW, you need to get familiar with using either [Gradle](https://gradle.org/getting-started-jvm/) or [Apache Maven](https://maven.apache.org/what-is-maven.html) for your Java project. Installation guides are here:
-
-* [Gradle](https://gradle.org/getting-started-jvm/)
-  * [Creating a Gradle Project](https://gradle.org/docs/current/userguide/tutorial_java_projects.html)
-* [Apache Maven](https://maven.apache.org/what-is-maven.html) 
-  * [Installing Maven for Eclipse](http://stackoverflow.com/questions/8620127/maven-in-eclipse-step-by-step-installation/13640110#13640110)
-  * [Maven Command Line](http://maven.apache.org/guides/getting-started/maven-in-five-minutes.html) - First, install Maven via software repositories, such as `apt-get install maven`. Then you can use it to build via command line.
-
 ### Adding the Dependency
 
 JRAW is hosted on Bintray's [jCenter](http://jcenter.bintray.com/net/dean/jraw/JRAW/).
