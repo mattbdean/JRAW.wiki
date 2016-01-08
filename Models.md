@@ -1,5 +1,5 @@
 ##Hierarchy
-[`JsonModel`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/JsonModel.html) is the superclass for all models in JRAW, including [`Thing`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/Thing.html). Most models will extend either `Thing` or its superclass, [`RedditObject`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/RedditObject.html).
+[`JsonModel`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/JsonModel.html) is the superclass for all JSON-based models in JRAW. Most models will extend either [`Thing`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/Thing.html) or its superclass, [`RedditObject`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/RedditObject.html).
 
 <table class="image">
 <caption align="bottom"><em>Last updated for v0.6.0</em></caption>
