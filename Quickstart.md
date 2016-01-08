@@ -27,10 +27,17 @@ Add jCenter (`https://jcenter.bintray.com`) to your repositories and then add th
 
 
 ###Choosing a User-Agent
-The first step in using the Reddit API effectively is making sure you're sending a descriptive User-Agent header. This allows Reddit to block buggy versions of your app while not affecting others. An effective User-Agent consists of four parts: The target platform, a unique ID (usually your package), a version, and a Reddit username. Say, for example, someone was creating an app called "Awesome App." Their platform would be `android`, their unique ID (package) could be `com.example.awesomeapp`, and their version could be something like `0.1`. For the sake of example, let's say their username is `thatJavaNerd`.
+The first step in using the Reddit API effectively is making sure you're sending a descriptive User-Agent header. This allows Reddit to block buggy versions of your app while not affecting others. An effective User-Agent consists of four parts:
+
+1. The target platform
+2. A unique ID (usually your package)
+3. A version
+4. A reddit username.
+
+A `UserAgent` for a script named "Awesome Script" could look like this:
 
 ```java
-UserAgent myUserAgent = UserAgent.of("desktop", "net.dean.awesomebot", "0.1", "thatJavaNerd");
+UserAgent myUserAgent = UserAgent.of("desktop", "net.dean.awesomescript", "v0.1", "thatJavaNerd");
 ```
 
 ###Authentication
@@ -41,7 +48,7 @@ Now we have the minimum amount of data required to create a [`RedditClient`](htt
 RedditClient redditClient = new RedditClient(myUserAgent);
 ```
 
-Since JRAW only supports OAuth2, we have to authenticate the `RedditClient` before we can get any useful responses from the API. Fortunately, `RedditClient` comes with a helper class: [`OAuthHelper`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/oauth/OAuthHelper.html). This guide will assume you picked a script app, since those are the easiest to authenticate. If you need to use a web or installed app, see the [OAuth2 page](https://github.com/thatJavaNerd/JRAW/wiki/OAuth2).
+Because of reddit uses OAuth2, this RedditClient will need to be authenticated before it can do anything useful. Fortunately, `RedditClient` comes with a helper class: [`OAuthHelper`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/oauth/OAuthHelper.html). This guide will assume you picked a script app, since those are the easiest to authenticate. If you need to use a web or installed app, see the [OAuth2 page](https://github.com/thatJavaNerd/JRAW/wiki/OAuth2).
 
 The first thing we need to do is get our credentials in order. JRAW comes with a [`Credentials`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/oauth/Credentials.html) class to help us organize everything.
 
