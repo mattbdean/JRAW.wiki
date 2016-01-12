@@ -1,7 +1,30 @@
 ##Design Philosophy
-JRAW was built off the principle that only a few specific classes should be able to access the network. Therefore, only classes that implement [`NetworkAccessible`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/NetworkAccessible.html) can send HTTP requests. In order for other classes to send HTTP requests, they must acquire a [`RedditClient`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/RedditClient.html), such as what [`Paginator`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/paginators/Paginator.html) does.
 
-All [models](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/package-summary.html) are instantiated with a Jackson `JsonNode` parsed from responses from the Reddit API.
+JRAW is designed with simplicity in mind; each class operates on a "need-to-know" basis. Therefore, only specific classes can execute a network request, facilitate the transfer of data, etc. The library is divided into four sections: networking, authentication, management, models, and pagination.
+
+####Networking
+
+Defined in `net.dean.jraw.http`
+
+Throughout the library, only classes that implement [`NetworkAccessible`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/NetworkAccessible.html) can send HTTP requests.
+
+####Authentication
+
+Defined in `net.dean.jraw.auth`
+
+####Management
+
+Defined in `net.dean.jraw.managers`
+
+####Models
+
+Defined in `net.dean.jraw.models`
+
+All [models](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/package-summary.html) are instantiated with a Jackson `JsonNode` parsed from responses from the reddit API.
+
+####Pagination
+
+Defined in `net.dean.jraw.paginators`
 
 ##Getting Started
 See [Quickstart](https://github.com/thatJavaNerd/JRAW/wiki/Quickstart)
