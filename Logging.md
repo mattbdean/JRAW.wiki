@@ -1,8 +1,8 @@
-###Choosing When to Log
+### Choosing When to Log
  
 One of the features `RedditClient` inherits from `RestClient` is its [`HttpLogger`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/HttpLogger.html). There are three modes `RestClient` can use when logging HTTP requests and responses. It can be always on or always off, or log when the request fails. When always logging, the request will be logged right before it's executed and the response will be logged right after it's received. When logging on failure, the request and the response will be logged right after each other in that order, if and only if the response had a failing status code (not 2XX). And of course, when never logging, the request and response are not logged. This setting can be adjusted using [`RestClient.setLoggingMode(LoggingMode)`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/RestClient.html#setLoggingMode(net.dean.jraw.http.LoggingMode)).
 
-###Configuring HttpLogger
+### Configuring HttpLogger
 
 The `HttpLogger` class is responsible for logging HTTP network activity. The parts of the request and response are broken into Components. A Component could be something like the request body or the response headers (a full list is available [here](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/HttpLogger.Component.html)). By default, all Components are enabled. To enable or disable a Component, you can use [`enable(Component)`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/HttpLogger.html#enable(net.dean.jraw.http.HttpLogger.Component)) or [`disable(Component)`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/HttpLogger.html#disable(net.dean.jraw.http.HttpLogger.Component)) respectively.
 
