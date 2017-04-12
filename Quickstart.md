@@ -26,7 +26,7 @@ Add jCenter (`https://jcenter.bintray.com`) to your repositories and then add th
 ```
 
 
-###Choosing a User-Agent
+### Choosing a User-Agent
 The first step in using the Reddit API effectively is making sure you're sending a descriptive User-Agent header. This allows Reddit to block buggy versions of your app while not affecting others. An effective User-Agent consists of four parts:
 
 1. The target platform
@@ -40,7 +40,7 @@ A `UserAgent` for a script named "Awesome Script" could look like this:
 UserAgent myUserAgent = UserAgent.of("desktop", "net.dean.awesomescript", "v0.1", "thatJavaNerd");
 ```
 
-###Authentication
+### Authentication
 
 Now we can create a [`RedditClient`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/RedditClient.html):
 
