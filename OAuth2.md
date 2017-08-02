@@ -33,7 +33,7 @@ errors. Once the response's integrity has been verified, a request to obtain the
 made and an instance of [`OAuthData`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/oauth/OAuthData.html) retrieved.
 
 ### Android
-For an Android example, see [here](https://github.com/thatJavaNerd/JRAW/wiki/Android).
+For an Android example, see the example app [here](https://github.com/mattbdean/JRAW-Android) and [here](https://github.com/jorgegil96/JRAW-Android-Sample).
 
 ### Refreshing Access Tokens
 
