@@ -1,3 +1,5 @@
+# This is for version 0.9.0 and below. The documentation for v1.0.0+ can be found [here](https://mattbdean.gitbooks.io/jraw/)
+
 Here are some of the most basic actions commonly done by Reddit bots. 
 
 #### Login
