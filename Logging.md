@@ -1,3 +1,5 @@
+# This is for version 0.9.0 and below. The documentation for v1.0.0+ can be found [here](https://mattbdean.gitbooks.io/jraw/)
+
 ### Choosing When to Log
  
 One of the features `RedditClient` inherits from `RestClient` is its [`HttpLogger`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/HttpLogger.html). There are three modes `RestClient` can use when logging HTTP requests and responses. It can be always on or always off, or log when the request fails. When always logging, the request will be logged right before it's executed and the response will be logged right after it's received. When logging on failure, the request and the response will be logged right after each other in that order, if and only if the response had a failing status code (not 2XX). And of course, when never logging, the request and response are not logged. This setting can be adjusted using [`RestClient.setLoggingMode(LoggingMode)`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/http/RestClient.html#setLoggingMode(net.dean.jraw.http.LoggingMode)).
