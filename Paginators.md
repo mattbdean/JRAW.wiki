@@ -1,4 +1,4 @@
-# This is for version 0.9.0 and below. The documentation for v1.0.0+ can be found [here](https://mattbdean.gitbooks.io/jraw/)
+# This is for version 0.9.0 and below. The documentation for v1.0.0+ can be found [here](https://mattbdean.gitbooks.io/jraw/pagination.html)
 
 Iteration through any sort of data returned by the Reddit API is done through the [`Paginator`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/paginators/Paginator.html) class. `Paginator` is used to iterate a `listing`, a data type defined by the Reddit API (see [here](https://github.com/reddit/reddit/wiki/JSON#listing) for more). Its respective class can be found [here](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/Listing.html).
 
