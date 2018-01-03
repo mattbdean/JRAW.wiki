@@ -1,3 +1,5 @@
+# This is for version 0.9.0 and below. The documentation for v1.0.0+ can be found [here](https://mattbdean.gitbooks.io/jraw/)
+
 > NB: The fluent API is currently incubating and can change at any time.
 
 The fluent API attempts to provide a simple and concise way to use `RedditClient`'s features. All you have to do to use this API is to construct a new [`FluentRedditClient`](https://thatjavanerd.github.io/JRAW/docs/0.9.0/net/dean/jraw/fluent/FluentRedditClient.html).
