@@ -1,3 +1,5 @@
+# This is for version 0.9.0 and below. The documentation for v1.0.0+ can be found [here](https://mattbdean.gitbooks.io/jraw/)
+
 ## Hierarchy
 [`JsonModel`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/JsonModel.html) is the superclass for all JSON-based models in JRAW. Most models will extend either [`Thing`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/Thing.html) or its superclass, [`RedditObject`](https://thatjavanerd.github.io/JRAW/docs/latest/net/dean/jraw/models/RedditObject.html).
 
